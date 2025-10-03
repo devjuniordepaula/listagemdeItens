@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lançando Item</title>
+    <style>
+
+        * {
+             margin: 0px;
+            padding: 0px;
+        }
+
+        #container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        #container #textInsert {
+            gap: 4px;
+            justify-content: center;
+            align-items: center;
+        }   
+
+    </style>
+
+
+</head>
+<body>
+    <body>
+        <div id="container">
+                <div id="textInsert">
+                    <label for="campoTexto">Nome do Objeto:</label>
+                    <input type="text" id="campoTexto">
+                </div>
+                <div id="botoes">   
+                    <button id="botaoAdicionar">Adicionar</button>
+                    <button id="botaoOrdenar">Ordenar</button>
+                    <button id="botaoExcluir">Remover</button>
+                    <button id="botaoListar">Exibir itens</button>
+                </div>
+            <br>
+            <span id="listagemTotal"></span>
+            <hr>
+            <p id="resultado"></p>
+        </div>
+    <script src="script.js"></script>
+
+
+    <script>
+
+                    // =========================================================================
+            // 1. Seleção de Elementos (Fazendo o JavaScript 'enxergar' o HTML)
+            // Usamos 'const' para guardar a referência dos campos do HTML.
+
+            // Encontra o campo de texto pelo ID '#campoTexto'
+            const campoDeTexto = document.querySelector('#campoTexto');
+
+            // Encontra o botão 'Adicionar' pelo ID '#botaoAdicionar'
+            const botaoAdicionar = document.querySelector('#botaoAdicionar');
+
+            // Encontra o botão 'Ordenar' pelo ID '#botaoOrdenar'
+            const botaoOrdenar = document.querySelector('#botaoOrdenar');
+
+            // Encontra o botão 'Ordenar' pelo ID '#botaoOrdenar'
+            const botaoExcluir = document.querySelector('#botaoExcluir');
+
+            // Mostragem dos itens inseridos
+            const botaoListagem = document.querySelector('#listagemTotal')
+            
+            // Encontra o parágrafo onde vamos mostrar o resultado
+            const paragrafoResultado = document.querySelector('#resultado');
+
+            // Encontra o parágrafo onde vamos mostrar o resultado
+            const listadeItens = document.querySelector('#listagemTotal');
+
+
+
+            // 2. Criação do Array (Nossa lista de itens)
+            // Usamos 'let' porque vamos adicionar e ordenar (mudar) o conteúdo da lista.
+            let objetos = ['Cadeira', 'Impressora', 'Garfo'];
+
+            // Opcional: Mostra a lista inicial no console (para você ver no 'Inspecionar Elemento')
+            //console.log('Array Inicial:', objetos);
+
+            // =========================================================================
+
+            // A) Função para Adicionar Objetos (O que acontece quando clicamos em 'Adicionar')
+            function adicionarObjeto() {
+                // 3. Recuperar o valor do campo de texto e remover espaços vazios no começo/fim
+                const valorDigitado = campoDeTexto.value.trim();
+
+                // 4. VERIFICAÇÃO 1: O campo está vazio?
+                if (valorDigitado === '') {
+                    // Se estiver vazio, mostra uma mensagem de erro e para a função aqui
+                    alert('Informe um valor válido');
+                    return; 
+                }
+
+                // 5. VERIFICAÇÃO 2: O objeto já existe na lista?
+                
+                // Converte o que foi digitado para minúsculas para comparar ('Mesa' é igual a 'mesa')
+                const valorNormalizado = valorDigitado.toLowerCase();
+                
+                // Mapeia o array existente para minúsculas e verifica se o valor já está incluído
+                const existe = objetos.map(item => item.toLowerCase()).includes(valorNormalizado);
+
+                if (existe) {
+                    // Se existir, mostra a mensagem de erro
+                    alert('Objeto já foi adicionado');
+                } else {
+                    // Se não existir (Objeto é novo):
+                    
+                    // Adiciona o valor original (com letras maiúsculas/minúsculas) no final do Array
+                    objetos.push(valorDigitado);
+
+                    // Mostra a lista atualizada no console (muito útil para ver se funcionou!)
+                    console.log('Objeto adicionado! Novo Array:', objetos);
+                    
+                    // Dá um feedback visual para o usuário
+                    paragrafoResultado.textContent = `"${valorDigitado}" adicionado à lista.`;
+
+                    // Limpa o campo de texto para a próxima digitação
+                    campoDeTexto.value = '';
+                }
+            }
+
+            // B) Função para Ordenar Objetos (O que acontece quando clicamos em 'Ordenar')
+            function ordenarObjetos() {
+                // O método '.sort()' reorganiza as strings do Array em ordem alfabética (A-Z)
+                objetos.sort();
+
+                // Mostra a lista ordenada no console
+                console.log('Array Ordenado:', objetos);
+                
+                // Dá um feedback visual para o usuário
+                paragrafoResultado.textContent = `Lista ordenada: ${objetos.join(', ')}`;
+            }
+
+            function excluirObjetos() {
+                // O método '.sort()' reorganiza as strings do Array em ordem alfabética (A-Z)
+                objetos.pop();
+
+                // Mostra a lista ordenada no console
+                console.log('Objeto excluido:', objetos);
+                
+                // Dá um feedback visual para o usuário
+                paragrafoResultado.textContent = `Lista ordenada: ${objetos.join(', ')}`;
+            }
+
+            function exibirObjetos() {
+                    // console.log('Itens inseridos', objetos) // Debug para o console
+                    
+                    // A atribuição está correta:
+                    // Pega o elemento e insere o texto, juntando os itens do Array com ', '
+                listadeItens.textContent = `Itens inseridos: ${objetos.join(', ')}`;
+                }
+
+                // NOVO: Adicione o disparador (conecte o botão à função)
+                const botaoListar = document.querySelector('#botaoListar'); 
+                botaoListar.addEventListener('click', exibirObjetos);
+
+                
+
+            // =========================================================================
+
+            // 6. Conectar Botões às Funções (Tornando-o Interativo)
+
+            // Liga o botão 'Adicionar' à função 'adicionarObjeto'
+            botaoAdicionar.addEventListener('click', adicionarObjeto);
+
+            // Liga o botão 'Ordenar' à função 'ordenarObjetos'
+            botaoOrdenar.addEventListener('click', ordenarObjetos);
+
+             // Liga o botão 'Ordenar' à função 'ordenarObjetos'
+            botaoExcluir.addEventListener('click', excluirObjetos);
+
+             // Liga o botão 'Listar' à função 'ordenarObjetos'
+            botaoListagem.addEventListener('click', exibirObjetos);
+                    
+
+    </script>
+</body>
+</html>
